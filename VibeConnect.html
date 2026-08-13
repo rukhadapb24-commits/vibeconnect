@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibeConnect - Social Media</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f7f7fb;color:#222;transition:.3s}
+header{position:sticky;top:0;z-index:1000;height:65px;background:white;border-bottom:1px solid #ddd;display:flex;align-items:center;justify-content:space-between;padding:0 6%}
+.logo{font-size:25px;font-weight:bold;background:linear-gradient(45deg,#ff416c,#7b2ff7,#00c6ff);-webkit-background-clip:text;color:transparent}
+.search{width:280px;padding:11px 18px;border:0;border-radius:25px;background:#f0f0f5;outline:none}
+.header-buttons{display:flex;gap:10px}.header-buttons button{width:40px;height:40px;border:0;border-radius:50%;background:#f0f0f5;cursor:pointer;font-size:18px}
+.hero{min-height:430px;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 20px;color:white;background:linear-gradient(120deg,#7b2ff7,#ff416c,#00c6ff);background-size:200% 200%;animation:gradientMove 7s infinite alternate}
+@keyframes gradientMove{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+.hero-content h1{font-size:55px;margin-bottom:15px}.hero-content p{font-size:20px;margin-bottom:28px}
+.hero-btn{display:inline-block;background:white;color:#7b2ff7;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold;margin:5px;transition:.3s}.hero-btn:hover{transform:scale(1.08)}
+.container{max-width:1100px;margin:30px auto;padding:0 15px;display:grid;grid-template-columns:650px 280px;gap:30px}
+.stories{background:white;border-radius:15px;padding:18px;display:flex;gap:18px;overflow-x:auto;box-shadow:0 5px 20px rgba(0,0,0,.06);margin-bottom:20px}
+.story{min-width:75px;text-align:center;font-size:13px}.story-ring{width:68px;height:68px;padding:3px;border-radius:50%;background:linear-gradient(45deg,#ffcc00,#ff416c,#7b2ff7);margin:auto auto 7px}.story-inner{width:100%;height:100%;border-radius:50%;background:#222;color:white;display:flex;justify-content:center;align-items:center;font-size:25px}
+.create{background:white;padding:18px;border-radius:15px;margin-bottom:20px;box-shadow:0 5px 20px rgba(0,0,0,.06)}.create input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:10px 0;outline:none}.create button{background:#7b2ff7;color:white;border:0;padding:11px 20px;border-radius:8px;cursor:pointer}
+.post{background:white;border-radius:15px;overflow:hidden;margin-bottom:25px;box-shadow:0 5px 20px rgba(0,0,0,.06)}.post-head{display:flex;align-items:center;gap:10px;padding:15px}.avatar{width:45px;height:45px;border-radius:50%;background:linear-gradient(45deg,#7b2ff7,#ff416c);color:white;display:flex;align-items:center;justify-content:center;font-weight:bold}.post-image{width:100%;height:480px;object-fit:cover}.post-actions{display:flex;justify-content:space-between;padding:12px 15px}.post-actions button{border:0;background:none;cursor:pointer;font-size:23px}.left-actions{display:flex;gap:15px}.liked{color:#ff3040}.post-info{padding:0 15px 18px}.likes{font-weight:bold;margin-bottom:8px}.caption{line-height:1.5}.comment-area{display:none;padding:10px 15px 15px}.comment-area input{width:80%;padding:10px;border:1px solid #ddd;border-radius:20px}.comment-area button{padding:10px;border:0;border-radius:20px;background:#7b2ff7;color:white}.comment{background:#f0f0f5;padding:8px;border-radius:8px;margin-top:8px}
+.right{height:max-content;position:sticky;top:90px}.card{background:white;padding:20px;border-radius:15px;margin-bottom:20px;box-shadow:0 5px 20px rgba(0,0,0,.06)}.trending{margin:15px 0;padding:12px;background:#f5f3ff;border-radius:10px}.user{display:flex;align-items:center;gap:10px;margin:15px 0}.user button{margin-left:auto;border:0;background:#7b2ff7;color:white;padding:7px 10px;border-radius:6px;cursor:pointer}
+.dark{background:#121212;color:white}.dark header,.dark .stories,.dark .create,.dark .post,.dark .card{background:#1f1f1f;color:white}.dark .search,.dark .header-buttons button{background:#333;color:white}.dark .trending{background:#2b2340}.dark .comment-area input{background:#333;color:white}
+footer{text-align:center;padding:30px;color:#888}
+@media(max-width:850px){.container{display:block;max-width:650px}.right{display:none}.hero-content h1{font-size:42px}}
+@media(max-width:550px){header{padding:0 12px}.search{display:none}.logo{font-size:20px}.post-image{height:400px}}
+</style>
+</head>
+<body>
+<header><div class="logo">✨ VibeConnect</div><input class="search" id="search" placeholder="🔍 Search..." onkeyup="searchPosts()"><div class="header-buttons"><button onclick="goHome()">🏠</button><button onclick="notifyUser()">🔔</button><button onclick="toggleDark()">🌙</button></div></header>
+<section class="hero"><div class="hero-content"><h1>Connect. Share. Vibe. ✨</h1><p>Share your moments and connect with amazing people.</p><a href="#feed" class="hero-btn">Explore Now</a><a href="#create" class="hero-btn">Create Post</a></div></section>
+<div class="container" id="feed"><main>
+<div class="stories">
+<div class="story"><div class="story-ring"><div class="story-inner">+</div></div>Your Story</div>
+<div class="story"><div class="story-ring"><div class="story-inner">A</div></div>Ankit</div>
+<div class="story"><div class="story-ring"><div class="story-inner">P</div></div>Priya</div>
+<div class="story"><div class="story-ring"><div class="story-inner">R</div></div>Rahul</div>
+<div class="story"><div class="story-ring"><div class="story-inner">K</div></div>Krishna</div>
+</div>
+<div class="create" id="create"><h3>📝 Create a Post</h3><input id="caption" placeholder="What's happening?"><button onclick="createPost()">🚀 Publish Post</button></div>
+<article class="post"><div class="post-head"><div class="avatar">A</div><div><b>ankit_creator</b><br><small>2 hours ago</small></div></div><img class="post-image" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80"><div class="post-actions"><div class="left-actions"><button class="like" onclick="likePost(this)">♡</button><button onclick="openComments(this)">💬</button><button onclick="sharePost()">➤</button></div><button>🔖</button></div><div class="post-info"><div class="likes"><span class="count">342</span> likes</div><div class="caption"><b>ankit_creator</b> Building something amazing today! 💻🔥</div></div><div class="comment-area"><input placeholder="Write a comment..."><button onclick="addComment(this)">Send</button><div class="comment-list"></div></div></article>
+<article class="post"><div class="post-head"><div class="avatar">P</div><div><b>priya_world</b><br><small>5 hours ago</small></div></div><img class="post-image" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80"><div class="post-actions"><div class="left-actions"><button class="like" onclick="likePost(this)">♡</button><button onclick="openComments(this)">💬</button><button onclick="sharePost()">➤</button></div><button>🔖</button></div><div class="post-info"><div class="likes"><span class="count">587</span> likes</div><div class="caption"><b>priya_world</b> Enjoy every beautiful moment. 🌄❤️</div></div><div class="comment-area"><input placeholder="Write a comment..."><button onclick="addComment(this)">Send</button><div class="comment-list"></div></div></article>
+</main>
+<aside class="right">
+<div class="card"><h3>🔥 Trending Now</h3><div class="trending">#Technology<br><small>12.5K posts</small></div><div class="trending">#Travel<br><small>8.7K posts</small></div><div class="trending">#Photography<br><small>7.2K posts</small></div></div>
+<div class="card"><h3>👥 Suggested Users</h3><div class="user"><div class="avatar">M</div><span>mehul_tech</span><button onclick="follow(this)">Follow</button></div><div class="user"><div class="avatar">K</div><span>krishna</span><button onclick="follow(this)">Follow</button></div><div class="user"><div class="avatar">R</div><span>rahul_dev</span><button onclick="follow(this)">Follow</button></div></div>
+<div class="card"><h3>💡 Why VibeConnect?</h3><p style="line-height:1.7;margin-top:10px">Share your creativity, discover new people and become part of a growing community.</p></div>
+</aside></div>
+<footer>© 2026 VibeConnect · Made for creators and communities ❤️</footer>
+<script>
+function likePost(b){let p=b.closest(".post"),c=p.querySelector(".count"),n=parseInt(c.innerText);if(b.classList.contains("liked")){b.classList.remove("liked");b.innerHTML="♡";n--}else{b.classList.add("liked");b.innerHTML="♥";n++}c.innerText=n}
+function openComments(b){let a=b.closest(".post").querySelector(".comment-area");a.style.display=a.style.display==="block"?"none":"block"}
+function addComment(b){let a=b.closest(".comment-area"),i=a.querySelector("input"),t=i.value.trim();if(!t)return;let c=document.createElement("div");c.className="comment";c.innerText="👤 You: "+t;a.querySelector(".comment-list").appendChild(c);i.value=""}
+function createPost(){let i=document.getElementById("caption"),t=i.value.trim();if(!t){alert("Please write something!");return}let p=document.createElement("article");p.className="post";p.innerHTML=`<div class="post-head"><div class="avatar">Y</div><div><b>your_profile</b><br><small>Just now</small></div></div><div style="height:250px;display:flex;align-items:center;justify-content:center;font-size:70px;background:linear-gradient(135deg,#7b2ff7,#ff416c,#00c6ff)">✨</div><div class="post-actions"><div class="left-actions"><button class="like" onclick="likePost(this)">♡</button><button onclick="openComments(this)">💬</button><button onclick="sharePost()">➤</button></div><button>🔖</button></div><div class="post-info"><div class="likes"><span class="count">0</span> likes</div><div class="caption"><b>your_profile</b> ${escapeHTML(t)}</div></div><div class="comment-area"><input placeholder="Write a comment..."><button onclick="addComment(this)">Send</button><div class="comment-list"></div></div>`;document.querySelector("main").insertBefore(p,document.querySelector(".stories"));i.value=""}
+function follow(b){b.innerText=b.innerText==="Follow"?"Following":"Follow"}
+function searchPosts(){let s=document.getElementById("search").value.toLowerCase();document.querySelectorAll(".post").forEach(p=>p.style.display=p.innerText.toLowerCase().includes(s)?"block":"none")}
+function toggleDark(){document.body.classList.toggle("dark")}
+function notifyUser(){alert("🔔 You have 3 new notifications!")}
+function sharePost(){if(navigator.share)navigator.share({title:"VibeConnect",text:"Check this amazing post!"});else alert("🎉 Post shared successfully!")}
+function goHome(){window.scrollTo({top:0,behavior:"smooth"})}
+function escapeHTML(t){let d=document.createElement("div");d.textContent=t;return d.innerHTML}
+</script>
+</body>
+</html>
